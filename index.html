@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoubtSolve | Smart Doubt Management</title>
+    <meta name="description" content="A structured platform for students to post, track, and resolve academic doubts.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-brain-circuit"></i>
+                <h1>Doubt<span>Solve</span></h1>
+            </div>
+            <div class="header-actions">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search doubts...">
+                </div>
+                <button id="themeToggle" class="theme-toggle" title="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div id="userProfile" class="user-profile" style="display: none;">
+                    <div class="user-info">
+                        <span id="userName" class="user-name">User</span>
+                        <span id="userRole" class="user-role">Role</span>
+                    </div>
+                    <button id="logoutBtn" class="btn btn-secondary btn-sm" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+                <button id="openModalBtn" class="btn btn-primary role-student-only">
+                    <i class="fas fa-plus"></i> Post Doubt
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <aside class="sidebar">
+                <h3>Subjects</h3>
+                <nav id="subjectFilters">
+                    <button class="filter-btn active" data-subject="All">All Subjects</button>
+                    <!-- Subjects will be dynamically injected -->
+                </nav>
+            </aside>
+
+            <section class="doubt-feed">
+                <div class="feed-header">
+                    <h2 id="currentSubjectTitle">All Doubts</h2>
+                    <div class="stats">
+                        <span id="doubtCount">0 doubts found</span>
+                    </div>
+                </div>
+                <div id="doubtsContainer" class="doubts-grid">
+                    <!-- Doubt cards will be injected here -->
+                    <div class="empty-state">
+                        <i class="fas fa-lightbulb"></i>
+                        <p>No doubts found. Be the first to ask!</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Posting Doubt -->
+    <div id="postDoubtModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Post Your Doubt</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="postDoubtForm">
+                <div class="form-group">
+                    <label for="subjectSelect">Subject</label>
+                    <div class="input-wrapper">
+                        <select id="subjectSelect" required>
+                            <option value="" disabled selected>Select a subject</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Physics">Physics</option>
+                            <option value="Chemistry">Chemistry</option>
+                            <option value="Biology">Biology</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="English">English</option>
+                            <option value="History">History</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="doubtBody">Your Question</label>
+                    <textarea id="doubtBody" placeholder="Describe your doubt in detail..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="doubtTags">Tags (comma separated)</label>
+                    <input type="text" id="doubtTags" placeholder="e.g. algebra, equations, help">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary close-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Post Doubt</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Answering -->
+    <div id="answerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add an Answer</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="doubt-preview">
+                <p id="previewDoubtText"></p>
+            </div>
+            <form id="answerForm">
+                <input type="hidden" id="answerDoubtId">
+                <div class="form-group">
+                    <label for="answerBody">Your Answer</label>
+                    <textarea id="answerBody" placeholder="Provide a helpful explanation..." required></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary close-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit Answer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | DoubtSolve</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .auth-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .auth-header i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .auth-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 0.5rem;
+            border-radius: 12px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .auth-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-full {
+            width: 100%;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .toggle-auth {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .toggle-auth a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        #registerFields {
+            display: none;
+        }
+
+        .role-selector {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .role-option {
+            flex: 1;
+            position: relative;
+        }
+
+        .role-option input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .role-label {
+            display: block;
+            text-align: center;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .role-option input:checked+.role-label {
+            background: rgba(99, 102, 241, 0.2);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+    </style>
+</head>
+
+<body class="dark-theme"> <!-- Default to dark -->
+    <div class="login-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <i class="fas fa-brain-circuit"></i>
+                <h2 id="authTitle">Login to DoubtSolve</h2>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="loginTab">Login</button>
+                <button class="auth-tab" id="registerTab">Register</button>
+            </div>
+
+            <form id="authForm">
+                <div id="registerFields">
+                    <div class="form-group">
+                        <label for="regName">Full Name</label>
+                        <input type="text" id="regName" placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label>Join as</label>
+                        <div class="role-selector">
+                            <div class="role-option">
+                                <input type="radio" name="role" value="student" id="roleStudent" checked>
+                                <label for="roleStudent" class="role-label">Student</label>
+                            </div>
+                            <div class="role-option">
+                                <input type="radio" name="role" value="teacher" id="roleTeacher">
+                                <label for="roleTeacher" class="role-label">Teacher</label>
+                            </div>
+                            <div class="role-option">
+                                <input type="radio" name="role" value="admin" id="roleAdmin">
+                                <label for="roleAdmin" class="role-label">Admin</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="authEmail">Email Address</label>
+                    <input type="email" id="authEmail" placeholder="name@example.com" required
+                        style="width: 100%; padding: 0.85rem; background: rgba(15, 23, 42, 0.5); border: 1px solid var(--border-color); border-radius: 12px; color: var(--text-main); font-family: inherit;">
+                </div>
+                <div class="form-group">
+                    <label for="authPassword">Password</label>
+                    <input type="password" id="authPassword" placeholder="••••••••" required
+                        style="width: 100%; padding: 0.85rem; background: rgba(15, 23, 42, 0.5); border: 1px solid var(--border-color); border-radius: 12px; color: var(--text-main); font-family: inherit;">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full" id="authSubmitBtn">
+                    Login
+                </button>
+            </form>
+
+            <p class="toggle-auth" id="authFooter">
+                Don't have an account? <a href="#" id="toggleToRegister">Create one</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const authForm = document.getElementById('authForm');
+        const loginTab = document.getElementById('loginTab');
+        const registerTab = document.getElementById('registerTab');
+        const registerFields = document.getElementById('registerFields');
+        const authTitle = document.getElementById('authTitle');
+        const authSubmitBtn = document.getElementById('authSubmitBtn');
+        const toggleToRegister = document.getElementById('toggleToRegister');
+        const authFooter = document.getElementById('authFooter');
+
+        let isLogin = true;
+
+        function setMode(loginMode) {
+            isLogin = loginMode;
+            if (isLogin) {
+                loginTab.classList.add('active');
+                registerTab.classList.remove('active');
+                registerFields.style.display = 'none';
+                authTitle.textContent = 'Login to DoubtSolve';
+                authSubmitBtn.textContent = 'Login';
+                authFooter.innerHTML = "Don't have an account? <a href='#' id='toggleToRegister'>Create one</a>";
+                document.getElementById('regName').required = false;
+            } else {
+                loginTab.classList.remove('active');
+                registerTab.classList.add('active');
+                registerFields.style.display = 'block';
+                authTitle.textContent = 'Join DoubtSolve';
+                authSubmitBtn.textContent = 'Create Account';
+                authFooter.innerHTML = "Already have an account? <a href='#' id='toggleToLogin'>Sign In</a>";
+                document.getElementById('regName').required = true;
+            }
+        }
+
+        loginTab.addEventListener('click', () => setMode(true));
+        registerTab.addEventListener('click', () => setMode(false));
+
+        authFooter.addEventListener('click', (e) => {
+            if (e.target.id === 'toggleToRegister') {
+                e.preventDefault();
+                setMode(false);
+            } else if (e.target.id === 'toggleToLogin') {
+                e.preventDefault();
+                setMode(true);
+            }
+        });
+
+        authForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('authEmail').value;
+            const password = document.getElementById('authPassword').value;
+
+            try {
+                if (isLogin) {
+                    const response = await fetch('/api/auth/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email, password })
+                    });
+                    const data = await response.json();
+                    if (response.ok) {
+                        localStorage.setItem('user', JSON.stringify(data));
+                        window.location.href = 'index.html';
+                    } else {
+                        alert(data.error || 'Login failed');
+                    }
+                } else {
+                    const name = document.getElementById('regName').value;
+                    const role = document.querySelector('input[name="role"]:checked').value;
+                    const response = await fetch('/api/auth/register', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ name, email, password, role })
+                    });
+                    const data = await response.json();
+                    if (response.ok) {
+                        alert('Registration successful! Please login.');
+                        setMode(true);
+                    } else {
+                        alert(data.error || 'Registration failed');
+                    }
+                }
+            } catch (error) {
+                console.error('Auth error:', error);
+                alert('Something went wrong. Please try again.');
+            }
+        });
+
+        // Theme check
+        if (localStorage.getItem('theme') === 'light') {
+            document.body.classList.remove('dark-theme');
+            document.body.classList.add('light-theme');
+        }
+    </script>
+</body>
+
+</html>
